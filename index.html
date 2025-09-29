@@ -1,0 +1,258 @@
+<!-- Сайт розроблено студенткою Андрійченко Єлизавета, група ФЕМП 5-3 -->
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bella — Салон краси</title>
+  <style>
+    /* Inline CSS - яскраві кольори для салону краси */
+    :root{
+      --bg: #fff7fb;
+      --text:#222;
+      --accent1:#ff6b81; /* яскравий рожевий */
+      --accent2:#ffd166; /* яскравий жовтий */
+      --accent3:#6bf0ff; /* м'ятний/блакитний */
+      --muted:#6b6b6b;
+      --card:#ffffff;
+      --radius:14px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, Arial, sans-serif;background:var(--bg);color:var(--text);margin:0;-webkit-font-smoothing:antialiased}
+    .container{max-width:1100px;margin:0 auto;padding:22px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .logo{font-size:28px;font-weight:700;color:var(--accent1);letter-spacing:0.4px}
+    nav a{margin-left:16px;text-decoration:none;color:var(--muted);font-weight:600}
+    .hero{display:flex;gap:24px;align-items:center;background:linear-gradient(135deg,var(--accent3),#fff);padding:28px;border-radius:16px;box-shadow:var(--shadow);margin-top:12px}
+    .hero h1{margin:0;font-size:34px;color:var(--accent1)}
+    .hero p{margin:8px 0 0 0;color:#3d3d3d}
+    .btn{display:inline-block;padding:10px 16px;border-radius:12px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#fff;text-decoration:none;font-weight:700;border:none;cursor:pointer}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:20px;margin-top:20px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+    h2{margin-top:0}
+    .services-list ul{list-style:none;padding:0;margin:0}
+    .services-list li{padding:12px 0;border-bottom:1px dashed #f3f3f3;display:flex;justify-content:space-between;align-items:center}
+    .muted{color:var(--muted);font-size:13px}
+    .slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .slot{padding:10px 12px;border-radius:10px;border:2px solid transparent;background:linear-gradient(180deg,#fff,#fff);cursor:pointer;font-weight:600}
+    .slot.selected{border-color:var(--accent1);background:linear-gradient(180deg,#fff0f3,#fff)}
+    .details p{margin:10px 0}
+    input[type=text]{padding:8px;border-radius:8px;border:1px solid #eee;width:100%}
+    select{padding:8px;border-radius:8px;border:1px solid #eee;width:100%}
+    footer{margin-top:26px;padding:18px 0;text-align:center;color:var(--muted);font-size:14px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}.nav{margin-top:10px}nav a{display:inline-block;margin:8px 8px 0 0}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">Bella</div>
+      <nav class="nav" aria-label="Головна навігація">
+        <a href="#home">Головна</a>
+        <a href="#services">Послуги</a>
+        <a href="#booking">Бронювання</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+    </header>
+
+    <section id="home" class="hero" role="region" aria-label="Головний банер">
+      <div>
+        <h1>Салон краси <span style="color:var(--accent2)">Bella</span></h1>
+        <p>Професійний догляд, яскраві рішення та атмосфера, яка надихає. Записуйтесь легко — оберіть послугу та слот.</p>
+        <div style="margin-top:12px">
+          <a class="btn" href="#booking" id="to-book">Забронювати зараз</a>
+        </div>
+      </div>
+      <div style="min-width:220px;text-align:center">
+        <img alt="logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='120'><rect rx='20' width='160' height='120' fill='%23ff6b81'/><text x='50%' y='55%' font-size='20' text-anchor='middle' fill='white' font-family='Arial'>Bella</text></svg>" style="border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.08)">
+      </div>
+    </section>
+
+    <div class="grid">
+      <main>
+        <section id="services" class="card services-list" aria-label="Послуги та ціни">
+          <h2>Послуги та ціни</h2>
+          <h3>Перукар</h3>
+          <ul id="hair-list" aria-live="polite"></ul>
+          <h3 style="margin-top:14px">Манікюр / Педикюр</h3>
+          <ul id="nails-list" aria-live="polite"></ul>
+        </section>
+
+        <section class="card" style="margin-top:16px">
+          <h2>Про салон</h2>
+          <p><strong>Bella</strong> — сучасний салон краси в центрі Києва. Ми пропонуємо широкий спектр послуг від професійних майстрів.</p>
+          <p class="muted"><strong>Автор сайту:</strong> Андрійченко Єлизавета — група ФЕМП 5-3, факультет економіки, менеджменту та психології</p>
+        </section>
+      </main>
+
+      <aside class="card" id="booking" aria-label="Блок бронювання">
+        <h2>Бронювання (сьогодні)</h2>
+
+        <label for="service-select"><strong>Оберіть послугу</strong></label>
+        <select id="service-select" aria-label="Список послуг"></select>
+
+        <div style="margin-top:12px">
+          <strong>Оберіть слот</strong>
+          <div id="slots" class="slots" role="list"></div>
+        </div>
+
+        <div class="details" style="margin-top:12px">
+          <h3>Деталі бронювання</h3>
+          <p>Послуга: <span id="det-service">—</span></p>
+          <p>Час: <span id="det-time">—</span></p>
+          <p>Клієнт: <input id="client-name" type="text" value="Андрійченко Єлизавета" aria-label="Ім'я клієнта"></p>
+          <p>Ціна: <span id="det-price">—</span></p>
+          <button id="confirm-btn" class="btn" disabled>Підтвердити бронювання</button>
+        </div>
+
+        <div id="confirmation" class="card" style="margin-top:12px;display:none"></div>
+
+        <div style="margin-top:14px" id="address-block">
+          <h4>Адреса</h4>
+          <p id="address">м. Київ, Велика Васильківська 20</p>
+        </div>
+      </aside>
+    </div>
+
+    <footer id="contacts" role="contentinfo">
+      <p>Телефон: +380 (xx) xxx-xx-xx • Графік роботи: 09:00 — 18:00</p>
+      <p>Сайт розроблено: Андрійченко Єлизавета — ФЕМП 5-3</p>
+      <p>&copy; Bella</p>
+    </footer>
+  </div>
+
+  <script>
+    /* Inline JS - логіка списків та бронювання (клієнтська) */
+    // Дані послуг
+    const servicesData = {
+      hair: [
+        {id: 'hair_men', name:'Чоловіча стрижка', price:600, duration:'1 год'},
+        {id: 'hair_ends', name:'Стрижка кінців', price:800, duration:'30 хв'},
+        {id: 'hair_woman', name:'Жіноча стрижка (повна)', price:1000, duration:'1 год'},
+        {id: 'hair_bang', name:'Стрижка чубчика', price:500, duration:'30 хв'},
+        {id: 'color_roots', name:'Фарбування коренів волосся', price:2500, duration:'2 год'},
+        {id: 'color_full', name:'Фарбування коренів та довжини волосся', price:5000, duration:'2 год'}
+      ],
+      nails: [
+        {id:'mani_gel', name:'Манікюр з покриттям гель лаком', price:700, duration:'2 год'},
+        {id:'pedi_gel', name:'Педикюр з покриттям гель лаком', price:900, duration:'1 год'},
+        {id:'mani_hyg', name:'Гігієнічний манікюр', price:450, duration:'1 год'},
+        {id:'pedi_hyg', name:'Гігієнічний педикюр', price:750, duration:'1 год'}
+      ]
+    };
+
+    // Render services lists
+    function renderServices(){
+      const hairList = document.getElementById('hair-list');
+      const nailsList = document.getElementById('nails-list');
+      servicesData.hair.forEach(s => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span><strong>${s.name}</strong><div class="muted">${s.duration}</div></span><span>${s.price} грн</span>`;
+        hairList.appendChild(li);
+      });
+      servicesData.nails.forEach(s => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span><strong>${s.name}</strong><div class="muted">${s.duration}</div></span><span>${s.price} грн</span>`;
+        nailsList.appendChild(li);
+      });
+    }
+
+    // Populate select and slots
+    function setupBooking(){
+      const select = document.getElementById('service-select');
+      const slotsContainer = document.getElementById('slots');
+      const all = [...servicesData.hair, ...servicesData.nails];
+      all.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = `${s.name} — ${s.price} грн (${s.duration})`;
+        select.appendChild(opt);
+      });
+
+      // fixed 8 hourly slots starting 09:00
+      const slotTimes = generateSlots(9,8);
+      slotTimes.forEach(t => {
+        const btn = document.createElement('button');
+        btn.type='button';
+        btn.className='slot';
+        btn.textContent = t;
+        btn.addEventListener('click', ()=> selectSlot(btn,t));
+        slotsContainer.appendChild(btn);
+      });
+
+      // details
+      const detService = document.getElementById('det-service');
+      const detTime = document.getElementById('det-time');
+      const detPrice = document.getElementById('det-price');
+      const clientNameInput = document.getElementById('client-name');
+      const confirmBtn = document.getElementById('confirm-btn');
+      const confirmation = document.getElementById('confirmation');
+      let chosen = {service:null, time:null};
+
+      select.addEventListener('change', ()=>{
+        const id = select.value;
+        const s = all.find(x=>x.id===id);
+        chosen.service = s;
+        detService.textContent = s ? s.name : '—';
+        detPrice.textContent = s ? s.price + ' грн' : '—';
+        checkReady();
+      });
+
+      function selectSlot(btn, time){
+        document.querySelectorAll('.slot').forEach(el=>el.classList.remove('selected'));
+        btn.classList.add('selected');
+        chosen.time = time;
+        detTime.textContent = time;
+        checkReady();
+      }
+
+      function checkReady(){
+        if(chosen.service && chosen.time && clientNameInput.value.trim()!==''){
+          confirmBtn.disabled = false;
+        } else confirmBtn.disabled = true;
+      }
+
+      confirmBtn.addEventListener('click', ()=>{
+        const name = clientNameInput.value.trim();
+        confirmation.style.display = 'block';
+        confirmation.innerHTML = `
+          <strong style="color:var(--accent1)">Бронювання підтверджено!</strong>
+          <p>Клієнт: ${escapeHtml(name)}</p>
+          <p>Послуга: ${escapeHtml(chosen.service.name)} — ${chosen.service.price} грн</p>
+          <p>Час: ${escapeHtml(chosen.time)}</p>
+          <p class="muted">Зверніть увагу: бронювання відображається лише в інтерфейсі (без збереження).</p>
+        `;
+        // disable further selection to simulate reserved slot in UI
+        document.querySelectorAll('.slot').forEach(el=>el.disabled=true);
+        confirmBtn.disabled = true;
+      });
+    }
+
+    function generateSlots(startHour,count){
+      const arr=[];
+      for(let i=0;i<count;i++){
+        const h=startHour+i;
+        arr.push(String(h).padStart(2,'0')+':00');
+      }
+      return arr;
+    }
+
+    function escapeHtml(str){ return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    // Initialize
+    renderServices();
+    setupBooking();
+
+    // smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth'});
+      });
+    });
+  </script>
+</body>
+</html>
